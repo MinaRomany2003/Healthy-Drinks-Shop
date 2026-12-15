@@ -1,0 +1,89 @@
+// ===== الترجمة: عربي / English =====
+// عشان تضيف نص جديد: حطه في القاموسين (ar و en) بنفس المفتاح، واستخدمه بـ t("المفتاح")
+// أو في HTML بـ data-i18n="المفتاح". اتجاه الصفحة (يمين/شمال) بيتبدّل تلقائي.
+const dict = {
+  ar: {
+    app_title: "Healthy Drink | Orders System",
+    login_sub: "سجّل دخولك بحساب الأدمن",
+    email: "الإيميل", password: "الباسورد", login_btn: "دخول", logout: "خروج",
+    err_creds: "الإيميل أو الباسورد غلط", err_notadmin: "الحساب ده مش أدمن", err_perm: "مشكلة في قراءة الصلاحيات",
+    tab_items: "الأصناف", tab_categories: "التصنيفات", tab_settings: "الإعدادات",
+    save: "حفظ", cancel: "إلغاء", edit: "تعديل", del: "مسح", export_csv: "تصدير CSV",
+    no_data: "مفيش داتا للتصدير", saved: "تم الحفظ", added: "تمت الإضافة",
+    // التصنيفات
+    cat_new_main: "+ تصنيف رئيسي", cat_new_main_title: "تصنيف رئيسي جديد", cat_new_sub_title: "تصنيف فرعي جديد",
+    cat_name: "الاسم", cat_add_sub: "+ فرعي", enable: "تفعيل", disable: "تعطيل", disabled_badge: "معطّل",
+    cat_new_name_prompt: "الاسم الجديد", order_title: "الترتيب",
+    cat_hint: "الرقم جنب كل تصنيف هو الترتيب في شاشة الكاشير (الأصغر الأول).",
+    cat_empty: "لسه مفيش تصنيفات. ابدأ بتصنيف رئيسي زي Hot Drinks.",
+    cat_del_confirm: "مسح «{name}»؟",
+    cat_del_blocked: "مينفعش تمسحه وفيه أصناف أو فروع تحته. عطّله بدل المسح",
+    // الأصناف
+    search_ph: "ابحث باسم الصنف", all_cats: "كل التصنيفات", item_new_btn: "+ صنف جديد",
+    th_item: "الصنف", th_cat: "التصنيف", th_price: "السعر", th_stock: "المخزون", th_status: "الحالة",
+    status_on: "شغال", status_off: "معطّل", no_match: "مفيش أصناف مطابقة",
+    item_new: "صنف جديد", item_edit: "تعديل صنف", item_name: "اسم الصنف",
+    item_price: "السعر (قبل الضريبة والخدمة)", item_cat: "التصنيف", item_track: "تتبّع المخزون لهذا الصنف",
+    item_qty: "الكمية الحالية", item_low: "نبّهني لما الكمية توصل لـ", item_active: "الصنف شغال (يظهر للكاشير)",
+    add_cat_first: "ضيف تصنيف الأول من تبويب التصنيفات",
+    item_del_confirm: "مسح «{name}»؟ (لو اتباع قبل كده الأفضل تعطّله)",
+    item_del_blocked: "الصنف موجود في أوردرات سابقة. عطّله بدل المسح",
+    // الإعدادات
+    set_title: "إعدادات المحل", set_name: "اسم المحل (بيظهر على الإيصال)", set_tax: "الضريبة %",
+    set_service: "الخدمة %", set_currency: "العملة", set_footer: "سطر أسفل الإيصال", set_saved: "تم حفظ الإعدادات",
+    need_config: "املا SUPABASE_URL و SUPABASE_ANON_KEY في ملف js/config.js الأول. الخطوات في README-AR.md",
+    lang_btn: "English",
+  },
+  en: {
+    app_title: "Healthy Drink | Orders System",
+    login_sub: "Sign in with your admin account",
+    email: "Email", password: "Password", login_btn: "Sign in", logout: "Sign out",
+    err_creds: "Wrong email or password", err_notadmin: "This account is not an admin", err_perm: "Could not read permissions",
+    tab_items: "Items", tab_categories: "Categories", tab_settings: "Settings",
+    save: "Save", cancel: "Cancel", edit: "Edit", del: "Delete", export_csv: "Export CSV",
+    no_data: "No data to export", saved: "Saved", added: "Added",
+    cat_new_main: "+ Main category", cat_new_main_title: "New main category", cat_new_sub_title: "New sub-category",
+    cat_name: "Name", cat_add_sub: "+ Sub", enable: "Enable", disable: "Disable", disabled_badge: "Disabled",
+    cat_new_name_prompt: "New name", order_title: "Order",
+    cat_hint: "The number next to each category is its order on the cashier screen (smallest first).",
+    cat_empty: "No categories yet. Start with a main category like Hot Drinks.",
+    cat_del_confirm: "Delete “{name}”?",
+    cat_del_blocked: "Can't delete it while it has items or sub-categories. Disable it instead",
+    search_ph: "Search by item name", all_cats: "All categories", item_new_btn: "+ New item",
+    th_item: "Item", th_cat: "Category", th_price: "Price", th_stock: "Stock", th_status: "Status",
+    status_on: "Active", status_off: "Disabled", no_match: "No matching items",
+    item_new: "New item", item_edit: "Edit item", item_name: "Item name",
+    item_price: "Price (before tax and service)", item_cat: "Category", item_track: "Track stock for this item",
+    item_qty: "Current quantity", item_low: "Alert me when quantity reaches", item_active: "Item is active (shown to cashier)",
+    add_cat_first: "Add a category first from the Categories tab",
+    item_del_confirm: "Delete “{name}”? (If it was sold before, disable it instead)",
+    item_del_blocked: "This item is in past orders. Disable it instead of deleting",
+    set_title: "Shop settings", set_name: "Shop name (shown on the receipt)", set_tax: "Tax %",
+    set_service: "Service %", set_currency: "Currency", set_footer: "Receipt footer line", set_saved: "Settings saved",
+    need_config: "Fill in SUPABASE_URL and SUPABASE_ANON_KEY in js/config.js first. Steps are in README-AR.md",
+    lang_btn: "عربي",
+  },
+};
+
+let lang = "ar";
+try { lang = localStorage.getItem("lang") || "ar"; } catch { /* التخزين مش متاح: عادي */ }
+
+export const getLang = () => lang;
+
+// t("key", {name: "x"}) → النص بلغة الواجهة الحالية
+export function t(key, vars = {}) {
+  let s = dict[lang][key] ?? dict.ar[key] ?? key;
+  for (const [k, v] of Object.entries(vars)) s = s.replaceAll(`{${k}}`, v);
+  return s;
+}
+
+// تغيير اللغة: بنحدّث اتجاه الصفحة وكل النصوص الثابتة في index.html
+export function setLang(next) {
+  lang = next;
+  try { localStorage.setItem("lang", lang); } catch { /* تجاهل */ }
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  document.title = t("app_title");
+  document.querySelectorAll("[data-i18n]").forEach((el) => (el.textContent = t(el.dataset.i18n)));
+  document.querySelectorAll("[data-i18n-ph]").forEach((el) => (el.placeholder = t(el.dataset.i18nPh)));
+}
