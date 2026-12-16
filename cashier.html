@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Healthy Drink | Cashier</title>
+  <meta name="theme-color" content="#EAF4FB">
+  <link rel="manifest" href="cashier.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/cashier.css">
+</head>
+<body>
+
+  <!-- شاشة الدخول (نفس شكل الأدمن بس بثيم فاتح) -->
+  <section id="login-view" class="login" hidden>
+    <span class="orb orb-brick" aria-hidden="true"></span>
+    <span class="orb orb-sky" aria-hidden="true"></span>
+    <button class="btn small lang-btn login-lang" type="button"></button>
+    <form id="login-form" class="login-card">
+      <div class="brand big">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <div><strong>Healthy Drink</strong><small>Orders System</small></div>
+      </div>
+      <p class="muted" data-i18n="login_sub_cashier"></p>
+      <label><span data-i18n="email"></span><input name="email" type="email" required autocomplete="username"></label>
+      <label><span data-i18n="password"></span><input name="password" type="password" required autocomplete="current-password"></label>
+      <p id="login-error" class="error" role="alert"></p>
+      <button class="btn primary" type="submit" data-i18n="login_btn"></button>
+    </form>
+  </section>
+
+  <!-- شاشة الكاشير: 3 أجزاء (تصنيفات | قايمة الأصناف | الأوردر الحالي) -->
+  <div id="app-view" hidden>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <div><strong id="shop-title">Healthy Drink</strong><small><span data-i18n="cashier_title"></span> · Orders System</small></div>
+      </div>
+      <div class="topbar-actions">
+        <a id="admin-link" class="btn small" href="index.html" data-i18n="open_admin" hidden></a>
+        <button class="btn small lang-btn" type="button"></button>
+        <button id="logout-btn" class="btn small" type="button" data-i18n="logout"></button>
+      </div>
+    </header>
+
+    <main class="pos">
+      <nav id="cats" class="cats" aria-label="Categories"></nav>
+      <section id="menu" class="menu"></section>
+      <aside id="cart" class="cart"></aside>
+    </main>
+  </div>
+
+  <!-- منطقة الطباعة: بتتملي وقت الحفظ وبتظهر في الطباعة بس -->
+  <div id="print-area"></div>
+  <div id="toast" class="toast" role="status"></div>
+
+  <script type="module" src="js/cashier-app.js"></script>
+</body>
+</html>
