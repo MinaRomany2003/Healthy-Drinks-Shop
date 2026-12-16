@@ -1,0 +1,108 @@
+/* ===== شاشة الكاشير: التقسيم والبلاطات والطباعة ===== */
+/* الألوان من الثيم الفاتح في styles.css (html.light) */
+
+/* التقسيم: العمود الأول (على اليمين في العربي) = التصنيفات، الأوسط = الأصناف، الأخير = الأوردر */
+.pos {
+  display: grid; grid-template-columns: 168px minmax(0, 1fr) 360px; gap: .75rem;
+  padding: .75rem; height: calc(100dvh - 62px);
+}
+.pos > * { min-height: 0; overflow: auto; }
+
+/* ----- التصنيفات الرئيسية (مع صور) ----- */
+.cats { display: flex; flex-direction: column; gap: .5rem; padding-inline-end: .15rem; }
+.cat-btn {
+  font: inherit; color: var(--ink); cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: .4rem;
+  padding: .6rem .4rem; border-radius: 16px; background: var(--card); border: 2px solid transparent;
+  box-shadow: 0 2px 8px -4px var(--shadow); transition: transform .15s, border-color .15s, box-shadow .15s;
+}
+.cat-btn:hover { transform: translateY(-2px); }
+.cat-btn.active { border-color: var(--brick); box-shadow: 0 8px 22px -8px rgba(184,74,46,.55); }
+.cat-btn span { font-weight: 600; text-align: center; line-height: 1.25; }
+.cat-img { width: 76px; height: 76px; border-radius: 14px; object-fit: cover; }
+.cat-ph {   /* لو التصنيف من غير صورة: حرف أول على خلفية متدرّجة */
+  width: 76px; height: 76px; border-radius: 14px; display: grid; place-items: center;
+  font-size: 1.8rem; font-weight: 800; color: #fff; background: linear-gradient(135deg, var(--brick-hi), var(--sky-deep));
+}
+
+/* ----- الوسط: التصنيفات الفرعية (اسم بس) + الأصناف ----- */
+.menu { display: flex; flex-direction: column; gap: .75rem; }
+.chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+.chip {
+  font: inherit; cursor: pointer; padding: .4rem 1rem; border-radius: 99px; color: var(--ink);
+  background: var(--sky-faint); border: 1px solid var(--sky-line); transition: .15s;
+}
+.chip:hover { background: var(--sky); }
+.chip.active { background: linear-gradient(135deg, var(--brick-hi), var(--brick-dark)); color: #fff; border-color: transparent; }
+
+.items { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .6rem; align-content: start; }
+.tile {
+  font: inherit; color: var(--ink); cursor: pointer; text-align: start; display: flex; flex-direction: column; gap: .25rem;
+  padding: .8rem; min-height: 104px; border-radius: 14px; background: var(--card); border: 1px solid var(--line);
+  transition: transform .12s, box-shadow .15s, border-color .15s;
+}
+.tile:hover { transform: translateY(-2px); border-color: var(--sky-deep); box-shadow: 0 8px 20px -10px var(--shadow); }
+.tile:active { transform: scale(.97); }
+.tile .t-name { font-weight: 700; line-height: 1.3; }
+.tile .t-price { margin-top: auto; color: var(--brick); font-weight: 800; font-size: 1.1rem; }
+.tile .t-stock { font-size: .8rem; color: var(--muted); }
+.tile.low .t-stock { color: var(--brick-text); font-weight: 700; }
+.tile.out { opacity: .5; cursor: not-allowed; }
+.tile.out:hover { transform: none; box-shadow: none; border-color: var(--line); }
+.tile.pop { animation: tilepop .25s ease; }
+@keyframes tilepop { 50% { transform: scale(1.05); } }
+
+/* ----- الأوردر الحالي ----- */
+.cart { display: flex; flex-direction: column; gap: .5rem; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: .9rem; overflow: hidden !important; }
+.cart h2 { margin: 0; font-size: 1.1rem; color: var(--sky-text); }
+.cart-lines { flex: 1; overflow-y: auto; min-height: 80px; }
+.cart-empty { color: var(--muted); text-align: center; padding: 2rem 0; }
+.line { display: grid; grid-template-columns: 1fr auto; gap: .1rem .5rem; padding: .5rem 0; border-bottom: 1px dashed var(--line); animation: rise .25s ease; }
+.line .l-name { font-weight: 600; }
+.line .l-sum { font-weight: 700; text-align: end; }
+.qty { display: flex; align-items: center; gap: .35rem; }
+.qty button { width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--sky-line); background: var(--sky-faint); color: var(--ink); font: inherit; font-size: 1.1rem; cursor: pointer; }
+.qty button:hover { background: var(--sky); }
+.qty b { min-width: 1.6rem; text-align: center; }
+.l-unit { color: var(--muted); font-size: .85rem; display: flex; align-items: center; gap: .5rem; }
+.note-btn { font: inherit; font-size: .8rem; cursor: pointer; border: 0; background: transparent; color: var(--sky-text); text-decoration: underline; padding: 0; }
+.note-input { grid-column: 1 / -1; margin: .2rem 0 0; padding: .35rem .6rem; font-size: .9rem; }
+.cart-customer .wide { grid-column: 1 / -1; }
+.cart-customer { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.cart-customer label { margin: 0; font-size: .85rem; }
+.total-row { display: flex; justify-content: space-between; align-items: baseline; padding-top: .4rem; border-top: 2px solid var(--line); }
+.total-row strong { font-size: 1.9rem; color: var(--brick); }
+.cart-actions { display: grid; grid-template-columns: 1fr auto; gap: .5rem; }
+.cart-actions .primary { padding: .85rem; font-size: 1.05rem; }
+
+/* ----- شاشات صغيرة (موبايل / تابلت عمودي): كل حاجة تحت بعض ----- */
+@media (max-width: 900px) {
+  .pos { grid-template-columns: 1fr; height: auto; }
+  .pos > * { overflow: visible; }
+  .cats { flex-direction: row; overflow-x: auto; }
+  .cat-btn { flex: 0 0 auto; min-width: 96px; }
+  .cat-img, .cat-ph { width: 56px; height: 56px; }
+  .cart { overflow: visible !important; }
+}
+
+/* ===== الطباعة: إيصالين 80mm (واحد للعميل وواحد للباريستا) ===== */
+#print-area { display: none; }
+@media print {
+  @page { size: 80mm auto; margin: 0; }
+  body > *:not(#print-area) { display: none !important; }
+  body { background: #fff !important; }
+  #print-area { display: block; }
+  .receipt { width: 72mm; margin: 0 auto; padding: 4mm 2mm; color: #000; font: 13px/1.45 Tahoma, "Segoe UI", sans-serif; page-break-after: always; }
+  .receipt:last-child { page-break-after: auto; }
+  .receipt h1 { font-size: 20px; text-align: center; margin: 0; }
+  .receipt .sub { text-align: center; font-size: 12px; }
+  .receipt .big-no { text-align: center; font-size: 34px; font-weight: 800; margin: 6px 0; }
+  .receipt hr { border: 0; border-top: 1px dashed #000; margin: 6px 0; }
+  .receipt .row { display: flex; justify-content: space-between; gap: 8px; }
+  .receipt .total { font-size: 18px; font-weight: 800; }
+  .receipt .note { font-size: 12px; padding-inline-start: 12px; }
+  .receipt .onote { border: 1px solid #000; padding: 2px 6px; margin-top: 6px; font-weight: 700; }
+  .receipt .foot { text-align: center; margin-top: 8px; font-size: 12px; }
+  .receipt.barista .row { font-size: 17px; font-weight: 700; }
+  .receipt.barista .note { font-size: 15px; font-weight: 700; }
+  .receipt.barista .tag { text-align: center; font-weight: 800; letter-spacing: .08em; border: 2px solid #000; padding: 2px; margin-bottom: 4px; }
+}
